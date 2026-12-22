@@ -8,8 +8,8 @@ import { errMsg } from '@/lib/utils';
 import { resetDemo } from '@/lib/api';
 import { DEMO_ACCOUNTS } from '@/lib/mock/seed';
 import {
-  BrandHeader, FooterBar, HeroSection, IconEnter, LoginCard, LoginTabs, PasswordInput,
-  SecurityNotice, UsernameInput, type Role,
+  BrandHeader, FooterBar, HeroSection, IconEnter, LoginCard, PasswordInput,
+  SecurityNotice, UsernameInput,
 } from './login-parts'; // move login-parts.tsx to components/login/ if you prefer
 
 // Demo login helper: only shows when NEXT_PUBLIC_DEMO_LOGIN=true in .env.local.
@@ -23,7 +23,6 @@ function friendlyError(err: unknown) {
 export default function LoginPage() {
   const { login, user, loading } = useApp();
   const router = useRouter();
-  const [role, setRole] = useState<Role>('employee');
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
@@ -59,7 +58,6 @@ export default function LoginPage() {
           .cp-logo { display: none }
           .cp-title { font-size: 1.6rem }
           .cp-in { padding-top: 10px; padding-bottom: 10px }
-          .cp-tab { padding-top: 9px; padding-bottom: 9px }
           .cp-note { padding-top: 7px; padding-bottom: 7px }
           .cp-gap > * + * { margin-top: 10px !important }
         }
@@ -91,10 +89,9 @@ export default function LoginPage() {
 
           <section className="lp-rise mx-auto w-full max-w-[560px] lg:ml-auto lg:mr-0">
             <LoginCard>
-              <LoginTabs value={role} onChange={(r) => { setRole(r); setError(''); }} />
-              <form onSubmit={submit} noValidate={false} className="cp-gap mt-4 space-y-4">
+              <form onSubmit={submit} noValidate={false} className="cp-gap mt-5 space-y-4">
                 {error && <Alert>{error}</Alert>}
-                <UsernameInput label={role === 'supervisor' ? 'Supervisor ID / Username' : 'Employee ID / Username'} value={identifier} onChange={setIdentifier} />
+                <UsernameInput label="User ID / Username" value={identifier} onChange={setIdentifier} />
                 <PasswordInput value={password} onChange={setPassword} show={showPw} onToggle={() => setShowPw((v) => !v)} />
                 <div className="flex items-center justify-between text-sm">
                   <label className="flex cursor-pointer items-center gap-2 font-medium text-slate-800">
@@ -102,18 +99,20 @@ export default function LoginPage() {
                   </label>
                   <Link href="/forgot-password" className="font-semibold text-[#2474C6] hover:underline">Forgot Password?</Link>
                 </div>
-                <div className="rounded-xl border border-dashed border-[#2474C6]/50 bg-[#2474C6]/5 p-2.5">
-                  <p className="mb-1.5 text-xs font-semibold text-[#153B66]">Demo accounts (tap to fill)</p>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {DEMO_ACCOUNTS.map((a) => (
-                      <button key={a.user} type="button" onClick={() => { setIdentifier(a.user); setPassword(a.pass); setError(''); }}
-                        className="rounded-lg bg-white px-2 py-1.5 text-left text-xs font-semibold text-[#2474C6] shadow-sm transition hover:bg-[#2474C6]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2474C6]">
-                        {a.label}<span className="block font-normal text-slate-500">{a.user} / {a.pass}</span>
-                      </button>
-                    ))}
+                {process.env.NEXT_PUBLIC_DEMO_LOGIN === 'true' && (
+                  <div className="rounded-xl border border-dashed border-[#2474C6]/50 bg-[#2474C6]/5 p-2.5">
+                    <p className="mb-1.5 text-xs font-semibold text-[#153B66]">Demo accounts (tap to fill)</p>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {DEMO_ACCOUNTS.map((a) => (
+                        <button key={a.user} type="button" onClick={() => { setIdentifier(a.user); setPassword(a.pass); setError(''); }}
+                          className="rounded-lg bg-white px-2 py-1.5 text-left text-xs font-semibold text-[#2474C6] shadow-sm transition hover:bg-[#2474C6]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2474C6]">
+                          {a.label}<span className="block font-normal text-slate-500">{a.user} / {a.pass}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => { resetDemo(); setError('Demo data restored.'); }} className="mt-1.5 text-xs text-slate-500 underline">Reset demo data</button>
                   </div>
-                  <button type="button" onClick={() => { resetDemo(); setError('Demo data restored.'); }} className="mt-1.5 text-xs text-slate-500 underline">Reset demo data</button>
-                </div>
+                )}
                 <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2474C6] to-[#153B66] py-3.5 text-[1.1rem] font-semibold text-white shadow-lg shadow-[#153B66]/30 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2474C6]">
                   {busy ? <Spinner className="!h-5 !w-5 !text-white" /> : <IconEnter />}{busy ? 'Signing in…' : 'Login'}
                 </button>
