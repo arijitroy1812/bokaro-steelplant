@@ -1,3 +1,4 @@
+
 # Shailja Chiller Log Sheet: Demo Application
 
 Same UI layout as the full application, but **not connected to any backend or database**.
@@ -46,3 +47,6 @@ The login page has tap-to-fill buttons for the four main roles.
 
 To connect a real backend later, replace `frontend/src/lib/api.ts` with a client that calls your API.
 All screens use only the `api()` and `downloadFile()` functions from that file.
+
+# bokarosteelplant
+
