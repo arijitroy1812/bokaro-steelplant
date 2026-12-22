@@ -12,7 +12,7 @@ import {
   SecurityNotice, UsernameInput,
 } from './login-parts'; // move login-parts.tsx to components/login/ if you prefer
 
-// Demo login helper: only shows when NEXT_PUBLIC_DEMO_LOGIN=true in .env.local.
+// Demo login helper: always shown, including passwords. Remove before going live.
 // It just fills the form; sign-in still goes through your real login API.
 
 function friendlyError(err: unknown) {
@@ -99,20 +99,18 @@ export default function LoginPage() {
                   </label>
                   <Link href="/forgot-password" className="font-semibold text-[#2474C6] hover:underline">Forgot Password?</Link>
                 </div>
-                {process.env.NEXT_PUBLIC_DEMO_LOGIN === 'true' && (
-                  <div className="rounded-xl border border-dashed border-[#2474C6]/50 bg-[#2474C6]/5 p-2.5">
-                    <p className="mb-1.5 text-xs font-semibold text-[#153B66]">Demo accounts (tap to fill)</p>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {DEMO_ACCOUNTS.map((a) => (
-                        <button key={a.user} type="button" onClick={() => { setIdentifier(a.user); setPassword(a.pass); setError(''); }}
-                          className="rounded-lg bg-white px-2 py-1.5 text-left text-xs font-semibold text-[#2474C6] shadow-sm transition hover:bg-[#2474C6]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2474C6]">
-                          {a.label}<span className="block font-normal text-slate-500">{a.user} / {a.pass}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <button type="button" onClick={() => { resetDemo(); setError('Demo data restored.'); }} className="mt-1.5 text-xs text-slate-500 underline">Reset demo data</button>
+                <div className="rounded-xl border border-dashed border-[#2474C6]/50 bg-[#2474C6]/5 p-2.5">
+                  <p className="mb-1.5 text-xs font-semibold text-[#153B66]">Demo accounts (tap to fill)</p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {DEMO_ACCOUNTS.map((a) => (
+                      <button key={a.user} type="button" onClick={() => { setIdentifier(a.user); setPassword(a.pass); setError(''); }}
+                        className="rounded-lg bg-white px-2 py-1.5 text-left text-xs font-semibold text-[#2474C6] shadow-sm transition hover:bg-[#2474C6]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2474C6]">
+                        {a.label}<span className="block font-normal text-slate-500">{a.user} / {a.pass}</span>
+                      </button>
+                    ))}
                   </div>
-                )}
+                  <button type="button" onClick={() => { resetDemo(); setError('Demo data restored.'); }} className="mt-1.5 text-xs text-slate-500 underline">Reset demo data</button>
+                </div>
                 <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2474C6] to-[#153B66] py-3.5 text-[1.1rem] font-semibold text-white shadow-lg shadow-[#153B66]/30 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2474C6]">
                   {busy ? <Spinner className="!h-5 !w-5 !text-white" /> : <IconEnter />}{busy ? 'Signing in…' : 'Login'}
                 </button>
