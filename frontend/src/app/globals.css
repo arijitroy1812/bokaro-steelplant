@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --c-primary: 8 66 38;     /* deep green (sidebar) */
+  --c-primary: 15 52 96;     /* deep green (sidebar) */
   --c-royal: 22 128 61;     /* green actions / active */
   --c-accent: 243 154 36;   /* orange highlights */
   --c-danger: 217 54 54;
