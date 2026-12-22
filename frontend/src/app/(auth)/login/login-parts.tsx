@@ -25,7 +25,6 @@ const Flag = () => (
 export function BrandMark({ size = 56 }: { size?: number }) {
   return <Image src="/shailja-logo.png" alt="Shailja snowflake logo" width={size} height={size} priority style={{ width: size, height: size }} />;
 }
-
 export function BrandHeader() {
   return (
     <header className="flex items-center gap-3 sm:gap-4">
