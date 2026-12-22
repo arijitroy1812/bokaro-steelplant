@@ -32,6 +32,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </Suspense>
       <div className={cn('flex min-h-screen flex-col transition-[padding]', collapsed ? 'lg:pl-[72px]' : 'lg:pl-64')}>
         <Header onMenu={() => setMobile(true)} />
+        <div className="bg-[#8B0000] px-4 py-1.5 text-center text-xs text-white print:hidden">Demo mode: sample data stored in this browser only. No backend is connected.</div>
         <main className="flex-1 p-3 sm:p-5"><Suspense fallback={<Spinner />}>{children}</Suspense></main>
         <footer className="border-t border-slate-200 bg-white px-5 py-3 text-xs text-slate-500">© {new Date().getFullYear()} {branding.company_name}. All rights reserved.</footer>
       </div>

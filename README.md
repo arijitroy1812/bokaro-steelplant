@@ -1,45 +1,48 @@
-# Shailja Chiller Log Sheet Management System
+# Shailja Chiller Log Sheet: Demo Application
 
-Digital logbook platform for 8 chiller plants: role-based access, configurable equipment reading fields, operator → supervisor approval workflow, notifications, 10 report types with Excel/PDF export, user management and a tamper-resistant audit trail.
+Same UI layout as the full application, but **not connected to any backend or database**.
+All data is sample data generated in the browser and stored in this browser's localStorage.
 
-```
-backend/    Node.js + Express REST API, Prisma ORM (MySQL 8)
-frontend/   Next.js 14 (App Router) + TypeScript + Tailwind + Recharts
-database/   audit_protection.sql (append-only audit triggers)
-docs/       API, roles, deployment, testing, user manual
-```
+## Run it
 
-## Quick start (development)
-
-Requirements: Node.js 20+, MySQL 8 (or `docker compose up -d` for a local one).
+Requires Node.js 18 or newer.
 
 ```bash
-# 1. Backend
-cd backend
-cp .env.example .env          # set DATABASE_URL and a long random JWT_ACCESS_SECRET
-npm install
-npx prisma migrate dev --name init   # creates all 20 tables
-npm run seed                         # roles, permissions, 8 plants, shifts, first Super Admin
-mysql -u root -p shailja_chiller < ../database/audit_protection.sql   # optional but recommended
-npm run dev                          # API on :4000
-
-# 2. Frontend (new terminal)
 cd frontend
-cp .env.example .env.local
 npm install
-npm run dev                          # app on http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
 
-Sign in with the seeded admin (`SEED_ADMIN_*` in `.env`, default `admin` / `ChangeMe@123`). You are forced to change the password on first login.
+For a production-style run: `npm run build && npm start`.
 
-## What is deliberately NOT pre-filled
+## Demo logins
 
-- **Equipment and reading parameters.** None are invented. After login: *Plant Management → Equipment Management → Add equipment → Reading fields*, and enter the fields, units, min/max and "time-based" flags exactly as in the plants' paper logbooks.
-- **Shifts.** Shift A/B/C (06–14, 14–22, 22–06) are placeholders; edit under *Shift Management → Configuration*.
-- **Plants.** Created as `Plant 01`…`Plant 08`; rename them under *Plants*.
-- **Email delivery.** Password-reset links are printed to the API log (and shown in the UI outside production). Add SMTP in `backend/src/modules/auth.js` (`forgot-password`).
+| Role | Username | Password | Sees |
+|---|---|---|---|
+| Operator | operator | operator123 | Caster + BOF; fills logbooks |
+| Supervisor | supervisor | super123 | Caster + BOF; approves / rejects |
+| Administration | admin | shailja123 | All 8 plants; manages users, plants, equipment |
+| BSL Viewer | bslviewer | bsl123 | All 8 plants; approved records and reports; no fill, approve or download |
 
-## Theme
-Default is the navy palette from the spec. Set `NEXT_PUBLIC_THEME=green` in `frontend/.env.local` to follow the green reference mockup.
+Extra plant-wise users (password `operator123` / `super123`): `supervisor2`, `pltcm.operator`,
+`tlil.operator`, `ccs.operator`, `ac.operator`, `hdgl.operator`.
+The login page has tap-to-fill buttons for the four main roles.
 
-See `docs/` for the API reference, role matrix, deployment guide, tests and user manual.
+## Demo data
+
+- 8 plants: Caster, BOF, PLTCM, HDGL, TLIL, CCS, Package AC, Central AC, with the equipment
+  configuration from the project summary.
+- Shifts A (07-15), B (15-23), C (23-07) with 2-hourly readings.
+- About 6 days of logbook entries for Caster and BOF, 2 days for the other plants, in Draft,
+  Pending, Approved and Rejected states, plus a few out-of-range readings.
+- Create, edit, submit, approve, reject, users, roles, shifts, notifications, audit logs and reports all
+  work and are saved in the browser. Reports download as Excel (.xls).
+- **Reset demo data** (login page) restores the original sample data. Clearing site data does the same.
+
+## Where to change the demo data
+
+- `frontend/src/lib/mock/seed.ts`: plants, equipment, readings, users and logbook entries
+- `frontend/src/lib/api.ts`: the in-browser replacement for the backend API
+
+To connect a real backend later, replace `frontend/src/lib/api.ts` with a client that calls your API.
+All screens use only the `api()` and `downloadFile()` functions from that file.
