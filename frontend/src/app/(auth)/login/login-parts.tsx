@@ -155,11 +155,6 @@ export function FooterBar() {
     </footer>
   );
 }
-```[cite: 1]
-
-### `page.tsx`
-
-```tsx
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
